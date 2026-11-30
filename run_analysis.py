@@ -75,8 +75,9 @@ def mixed_weights(data, train):
     return len(rows) / (4 * counts)
 
 
-def run(work_dir):
-    data = prepare_data(work_dir)
+def run(work_dir, data=None):
+    if data is None:
+        data = prepare_data(work_dir)
     features = extract_features_df(data["text"])
     test = data["split"].eq("test")
     old_train = data["split"].eq("train") & data["dataset"].eq("RAID")

@@ -22,3 +22,19 @@ python -m venv .venv
 2. `src/features.py`에서 평균 문장 길이와 반복 단어 비율 등 문체 변수 16개를 계산합니다.
 3. `run_analysis.py`에서 TF-IDF와 로지스틱 회귀로 분류하고, 기존 자료만 썼을 때와 2026년 자료를 추가했을 때를 비교합니다.
 4. `src/plots.py`에서 Matplotlib으로 정확도, 오판, 점수 분포와 문체 차이를 그립니다.
+
+## Google Colab에서 실행
+
+[코랩 노트북](notebooks/ai_text_detector_colab.ipynb)을 Colab에서 열고 위에서부터 실행합니다. 2번 단계에서 `ai-text-detector-colab.zip`을 올립니다. ZIP 루트에는 `run_analysis.py`와 `src/`가 있어야 합니다. 데이터 다운로드부터 평가표와 그래프까지 노트북에서 확인할 수 있습니다.
+
+### 수업 실습과 연결되는 코드
+
+| 주차 | 코랩에서 직접 실행하는 내용 |
+|---|---|
+| 3~5주차 | pandas로 행 확인, 결측치·중복 검사, 그룹별 개수 집계 |
+| 5주차, 7주차 | `describe()`와 `corr()`로 문체 변수 탐색 |
+| 10주차 | 로지스틱 회귀, 정확도·정밀도·재현율, 혼동행렬 |
+| 11주차 | Matplotlib 히스토그램과 분류 결과 그래프 |
+| 13주차 | `TfidfVectorizer`로 텍스트를 수치화하고 분류 |
+
+공개 자료 다운로드와 원문·작가 단위 분할은 `src/prepare_data.py`에 있습니다. 여러 학습 조건을 반복하는 코드는 `run_analysis.py`에 있습니다.
