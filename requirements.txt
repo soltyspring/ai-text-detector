@@ -1,9 +1,7 @@
-datasets
 pandas
 numpy
 scikit-learn
-xgboost
+scipy
 matplotlib
-seaborn
-jupyterlab
-ipykernel
+requests
+pyarrow
