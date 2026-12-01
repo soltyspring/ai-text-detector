@@ -70,3 +70,13 @@ python -m venv .venv
 ```
 
 `--samples-dir`에 Neon TXT 폴더를 지정하면 두 모델에서 나온 각 응답의 점수도 출력합니다.
+
+### GPT·Claude·Gemini 한국어 생성 글 비교
+
+[공통 프롬프트](prompts/korean-100.txt)를 각 서비스에 붙여 넣고 이어서 10편씩 받습니다. 응답을 서비스별 UTF-8 JSONL 또는 JSON 배열 파일로 모으고, 화면에 표시된 모델 이름을 기록합니다. [직접 수집한 300편의 결과와 발표 대본](reports/korean-ai100-results.md)
+
+```powershell
+.\.venv\Scripts\python.exe run_korean_batch_evaluation.py --gpt gpt.jsonl --claude claude.jsonl --gemini gemini.jsonl --work-dir 'Z:\.solty\junk\ai-text-detector\한국어-재실행' --output-dir 'Z:\.solty\junk\ai-text-detector\한국어-300편-평가'
+```
+
+세 서비스 모두에서 유효한 응답을 받은 주제로 검출률을 비교합니다. 생성 글은 평가에만 쓰며, 결과 폴더에 모델별 그래프와 모델·장르별 표, 누락과 중복 기록을 남깁니다. `--gpt-model`, `--claude-model`, `--gemini-model`로 실제 모델 이름을 지정할 수 있습니다.
