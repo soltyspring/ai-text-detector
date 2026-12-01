@@ -38,3 +38,13 @@ python -m venv .venv
 | 13주차 | `TfidfVectorizer`로 텍스트를 수치화하고 분류 |
 
 공개 자료 다운로드와 원문·작가 단위 분할은 `src/prepare_data.py`에 있습니다. 여러 학습 조건을 반복하는 코드는 `run_analysis.py`에 있습니다.
+
+## 11월 공개 응답으로 추가 실험
+
+[11월 추가 평가 보고서](reports/november-results.md)에서 GPT-6.2 Astra, Claude Fable 5.2, Gemini 4 Carbon의 모델별 검출 결과와 Gemini 4 Neon을 포함한 별도 소규모 확인 결과를 볼 수 있습니다.
+
+```powershell
+.\.venv\Scripts\python.exe run_november.py --work-dir 'Z:\.solty\junk\ai-text-detector\재실행' --november-dir 'Z:\.solty\junk\ai-text-detector\11월-재실행'
+```
+
+`--work-dir`에는 앞선 실험의 SQLite DB를 재사용합니다. `--november-dir`에는 새 원자료 및 집계 CSV가 저장됩니다.
