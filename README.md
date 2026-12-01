@@ -48,3 +48,15 @@ python -m venv .venv
 ```
 
 `--work-dir`에는 앞선 실험의 SQLite DB를 재사용합니다. `--november-dir`에는 새 원자료 및 집계 CSV가 저장됩니다.
+
+## 한국어 논설문 실험
+
+영어 실험과 별도로 [KatFish 논설문](https://aclanthology.org/2025.acl-long.1030/)에서 한국어 기준 모델을 학습합니다. 글을 앞 100어절로 맞추고, 주제 단위로 학습과 평가를 나눕니다. 글자 2~4개 단위의 TF-IDF와 로지스틱 회귀를 사용합니다.
+
+```powershell
+.\.venv\Scripts\python.exe run_korean.py --work-dir 'Z:\.solty\junk\ai-text-detector\한국어-재실행'
+```
+
+`--samples-dir`로 한국어 Neon 응답을 담은 TXT 폴더를 지정하면 각 응답의 판별 결과도 CSV에 기록합니다. AI 응답만 제출하면 검출 편수만 확인할 수 있습니다.
+
+`--ko-detect`를 추가하면 KatFish와 겹치는 글을 제외한 Ko-Detect v2 외부 평가도 함께 실행합니다. [한국어 외부 평가 결과와 발표 대본](reports/korean-external-results.md)

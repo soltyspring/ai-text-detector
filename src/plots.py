@@ -134,3 +134,39 @@ def draw_plots(data, features, predictions, metrics, holdouts, september_models,
     ax.invert_yaxis()
     ax.legend(frameon=False, loc="lower right")
     finish(ax.figure, folder / "06_september_models.png")
+
+def draw_korean_results(katfish, ko_detect, neon, path):
+    available = {font.name for font in font_manager.fontManager.ttflist}
+    for font in ["Malgun Gothic", "AppleGothic", "Noto Sans CJK KR", "NanumGothic"]:
+        if font in available:
+            plt.rcParams["font.family"] = font
+            break
+
+    fig, axes = plt.subplots(1, 2, figsize=(12, 4.8), layout="constrained")
+    names = ["정확도", "AI 글 검출률", "사람 글 오탐률"]
+    columns = ["accuracy", "recall", "false_positive_rate"]
+    x = np.arange(len(names))
+    for move, result, label, color in [
+        (-0.18, katfish.iloc[0], "KatFish 내부 평가", COLORS[1]),
+        (0.18, ko_detect.iloc[0], "Ko-Detect v2 외부 평가", COLORS[3]),
+    ]:
+        bars = axes[0].bar(x + move, result[columns].tolist(), width=0.35, label=label, color=color)
+        axes[0].bar_label(bars, fmt=lambda value: f"{value:.1%}", padding=3, fontsize=9)
+    axes[0].set(ylim=(0, 1.19), title="같은 한국어 판별기의 내부·외부 평가")
+    axes[0].set_xticks(x, names)
+    axes[0].yaxis.set_major_formatter(PercentFormatter(1.0))
+    axes[0].set_yticks(np.linspace(0, 1, 6))
+    axes[0].legend(loc="upper center", frameon=False, fontsize=9, ncol=2)
+
+    topics = ["SNS 실명제", "교육 평가", "학교폭력 예방", "성별과 진로"]
+    scores = neon.set_index("file")["ai_score"].reindex([f"neon_ko_{i:02}.txt" for i in range(1, 5)])
+    ax = axes[1]
+    ax.axvline(0.50, linestyle="--", color="#687787", label="판별 기준 0.50")
+    ax.scatter(scores, topics, color=COLORS[2], zorder=3)
+    for topic, score in zip(topics, scores):
+        ax.annotate(f"{score:.3f}", (score, topic), xytext=(5, 0), textcoords="offset points", va="center")
+    ax.set(xlim=(0.48, 0.57), xlabel="AI 쪽 점수", title="직접 생성한 Gemini 4 Neon 논설문")
+    ax.invert_yaxis()
+    ax.legend(loc="lower right", frameon=False, fontsize=9)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    finish(fig, path)
