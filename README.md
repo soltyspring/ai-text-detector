@@ -82,3 +82,12 @@ python -m venv .venv
 세 서비스 모두에서 유효한 응답을 받은 주제로 검출률을 비교합니다. 생성 글은 평가에만 쓰며, 결과 폴더에 모델별 그래프와 모델·장르별 표, 누락과 중복 기록을 남깁니다. `--gpt-model`, `--claude-model`, `--gemini-model`로 실제 모델 이름을 지정할 수 있습니다.
 
 별도 재학습 실험은 생성 글을 주제로 나누고 사람 글을 더해 세 판별기를 비교합니다. [재학습 결과, 발표 대본 및 재실행 방법](reports/korean-ai100-retraining.md)
+
+### 한국어 문장 끝맺음과 연결 표현 비교
+
+재학습에 추가한 AI 글 240편과 사람 글 220편의 앞 100어절에서 완결 문장을 골랐습니다. 종결어미와 문장 첫머리의 연결 표현을 문장 100개당 몇 번 쓰는지 비교했습니다. 글쓰기 지시와 장르가 달라 이 결과는 이번 자료에서 관찰한 문체 차이입니다. [문체 비교 그래프](figures/12_korean_style_comparison.png)
+
+```powershell
+.\.venv\Scripts\python.exe -m pip install kiwipiepy==0.25.1
+.\.venv\Scripts\python.exe run_korean_style.py --work-dir 'Z:\.solty\junk\ai-text-detector\한국어-재실행' --output-dir 'Z:\.solty\junk\ai-text-detector\한국어-문체-비교'
+```
